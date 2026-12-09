@@ -59,5 +59,45 @@ def halo(nama: str):
 
 
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
+
+
+class MatkulIn(BaseModel):
+    kode: str = Field(pattern=r"^IF\d{2}-\d{5}$")
+    nama: str = Field(min_length=3, max_length=100)
+    sks: int = Field(ge=1, le=6)
+
+
+class MatkulOut(BaseModel):
+    kode: str
+    nama: str
+    sks: int
+
+
+@app.post("/matkul", response_model=MatkulOut, status_code=201)
+def tambah_matkul(matkul: MatkulIn):
+    for m in DATA:
+        if m["kode"] == matkul.kode:
+            raise HTTPException(
+                status_code=409,
+                detail="Kode mata kuliah sudah terdaftar"
+            )
+
+    DATA.append(matkul.model_dump())
+    return matkul
+
+
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
+
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah_matkul(kode: str, matkul: MatkulIn):
+    for i, m in enumerate(DATA):
+        if m["kode"] == kode:
+            DATA[i] = matkul.model_dump()
+            return DATA[i]
+
+    raise HTTPException(
+        status_code=404,
+        detail="Mata kuliah tidak ditemukan"
+    )
+
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
