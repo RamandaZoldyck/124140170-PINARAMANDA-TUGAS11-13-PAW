@@ -1,0 +1,41 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #493942;
+  background: #fdf7f9;
+
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {font-family: handwritten, cursive; 
+    color: #5c414f;
+}
+
+a{
+  color: #b66a8a;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #944b6d;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}

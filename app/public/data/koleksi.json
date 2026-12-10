@@ -1,0 +1,82 @@
+[
+  {
+    "id": "1",
+    "judul": "Bumi",
+    "kategori": "Novel",
+    "penulis": "Tere Liye",
+    "tahunTerbit": 2014,
+    "status": "Dimiliki" 
+  },
+  {
+    "id": "2",
+    "judul": "Bulan",
+    "kategori": "Novel",
+    "penulis": "Tere Liye",
+    "tahunTerbit": 2015,
+    "status": "Dimiliki" 
+  },
+  {
+    "id": "3",
+    "judul": "Matahari",
+    "kategori": "Novel",
+    "penulis": "Tere Liye",
+    "tahunTerbit": 2016,
+    "status": "Sedang Dibaca"
+  },
+  {
+    "id": "4",
+    "judul": "Si Juki",
+    "kategori": "Komik",
+    "penulis": "Faza Ibnu Ubaydillah",
+    "tahunTerbit": 2018,
+    "status": "Sedang Dibaca"
+  },
+  {
+    "id": "5",
+    "judul": "Dilan 1991",
+    "kategori": "Novel",
+    "penulis": "Pidi Baiq",
+    "tahunTerbit": 2014,
+    "status": "Dimiliki"
+  },
+  {
+    "id": "6",
+    "judul": "Tahi Lalats",
+    "kategori": "Komik",
+    "penulis": "Nurfadli Mursyid",
+    "tahunTerbit": 2019,
+    "status": "Ingin Dibeli"
+  },
+  {
+    "id": "7",
+    "judul": "Teka-teki rumah aneh",
+    "kategori": "Novel",
+    "penulis": "Hen Na Le",
+    "tahunTerbit": 2021,
+    "status": "Ingin Dibeli"
+  }, 
+  {
+    "id": "8",
+    "judul": "The Last of Us",
+    "kategori": "Komik",
+    "penulis": "Neil Druckmann",
+    "tahunTerbit": 2020,
+    "status": "Dimiliki"
+  },
+  {
+    "id": "9",
+    "judul": "The Last of Us Part II",
+    "kategori": "Komik",
+    "penulis": "Neil Druckmann",
+    "tahunTerbit": 2020,
+    "status": "Ingin Dibeli"
+  },
+  {
+    "id": "10",
+    "judul": "Harry Potter and the Sorcerer's Stone",
+    "kategori": "Novel",
+    "penulis": "J.K. Rowling",
+    "tahunTerbit": 1997,
+    "status": "Ingin Dibeli"
+  }
+]
