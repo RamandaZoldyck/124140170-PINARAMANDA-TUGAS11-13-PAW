@@ -4,7 +4,8 @@
 import { useRef, useState } from "react";
 
 export default function Ringkas() {
-  const [teks, setTeks] = useState("");
+  const [judul, setJudul] = useState("");
+  const [deskripsi, setDeskripsi] = useState("");
   const [hasil, setHasil] = useState("");
   const [kategori, setKategori] = useState("");
   const [memuat, setMemuat] = useState(false);
@@ -18,8 +19,13 @@ export default function Ringkas() {
   async function handleRingkas(e) {
     e.preventDefault();
 
-    if (teks.trim().length < 50 || teks.length > 4000) {
-      setGalat("Teks harus berisi 50 sampai 4000 karakter.");
+    if (!judul.trim()) {
+      setGalat("Judul buku wajib diisi.");
+      return;
+    }
+
+    if (deskripsi.trim().length < 50 || deskripsi.length > 4000) {
+      setGalat("Deskripsi harus berisi 50 sampai 4000 karakter.");
       return;
     }
 
@@ -32,12 +38,12 @@ export default function Ringkas() {
     setKategori("");
 
     try {
-      const response = await fetch(`${API_URL}/ringkas`, {
+      const response = await fetch(`${API_URL}/ringkas-buku`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ teks }),
+        body: JSON.stringify({ judul, deskripsi }),
         signal: controller.signal,
       });
 
@@ -48,7 +54,7 @@ export default function Ringkas() {
           throw new Error("Gagal mendapatkan hasil dari AI. Silakan coba lagi.");
         }
 
-        throw new Error(data.detail || "Terjadi kesalahan saat memproses teks.");
+        throw new Error(data.detail || "Terjadi kesalahan saat memproses buku.");
       }
 
       setHasil(data.poin.join("\n"));
@@ -73,18 +79,29 @@ export default function Ringkas() {
 
   return (
     <main style={{ maxWidth: "700px", margin: "40px auto", padding: "20px" }}>
-      <h1>Ringkas Pengumuman</h1>
+      <h1>Ringkasan Deskripsi Buku</h1>
 
       <form onSubmit={handleRingkas}>
-        <label htmlFor="teks">
-          Masukkan teks pengumuman:
-        </label>
+        <label htmlFor="judul">Judul buku:</label>
+        <input
+          id="judul"
+          value={judul}
+          onChange={(e) => setJudul(e.target.value)}
+          placeholder="Masukkan judul buku..."
+          maxLength={200}
+          disabled={memuat}
+          required
+          style={{ width: "100%", padding: "10px", marginTop: "10px" }}
+        />
 
+        <label htmlFor="deskripsi" style={{ display: "block", marginTop: "15px" }}>
+          Deskripsi buku:
+        </label>
         <textarea
-          id="teks"
-          value={teks}
-          onChange={(e) => setTeks(e.target.value)}
-          placeholder="Masukkan teks minimal 50 karakter..."
+          id="deskripsi"
+          value={deskripsi}
+          onChange={(e) => setDeskripsi(e.target.value)}
+          placeholder="Masukkan deskripsi buku minimal 50 karakter..."
           minLength={50}
           maxLength={4000}
           rows={8}
@@ -92,18 +109,17 @@ export default function Ringkas() {
           style={{ width: "100%", padding: "10px", marginTop: "10px" }}
         />
 
-        <p>{teks.length}/4000 karakter</p>
+        <p>{deskripsi.length}/4000 karakter</p>
 
         <button type="submit" disabled={memuat}>
-          {memuat ? "Sedang Memproses..." : "Ringkas"}
+          {memuat ? "Sedang Memproses..." : "Ringkas Buku"}
         </button>
 
         {memuat && (
           <div style={{ marginTop: "15px" }}>
             <p role="status">
-                AI sedang memproses teks. Perkiraan waktu: 5–15 detik.
+              AI sedang meringkas deskripsi buku. Perkiraan waktu: 5–15 detik.
             </p>
-
             <button type="button" onClick={handleBatal}>
               Batalkan
             </button>
@@ -120,17 +136,10 @@ export default function Ringkas() {
       {hasil && (
         <section style={{ marginTop: "25px" }}>
           <h2>Hasil Ringkasan</h2>
-
-          <p>
-            <strong>Dibuat AI</strong>
-          </p>
-
+          <p><strong>Dibuat AI</strong></p>
           <p>Kategori: {kategori}</p>
 
-          <label htmlFor="hasil">
-            Hasil ringkasan (dapat diedit):
-          </label>
-
+          <label htmlFor="hasil">Hasil ringkasan (dapat diedit):</label>
           <textarea
             id="hasil"
             value={hasil}
